@@ -76,8 +76,7 @@ http://127.0.0.1:5000
 - scaler.pkl : File preprocessing untuk normalisasi input.
 - encoder.pkl : File encoding label klasifikasi.
 
-## Anggota Kelompok
-Kelompok 4
+## Anggota Kelompok 4
 
 1. Aldi Saputra
 2. Gilbert 
