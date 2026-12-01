@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Langit | Prakiraan Cuaca</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="brand">
+            <h2>langit.</h2>
+            <span>PRAKIRAAN CUACA</span>
+        </div>
+
+        <nav>
+            <a href="#prediksi" class="active">Prakiraan</a>
+            <a href="#peluang">Peluang Cuaca</a>
+            <a href="#tentang">Tentang</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+        <section class="hero" id="beranda">
+            <h1>Hari yang baik dimulai dari sini.</h1>
+            <p>Kenali cuacanya, rencanakan harimu dengan nyaman.</p>
+        </section>
+
+        <!-- Panel Prediksi -->
+        <section class="prediction-panel" id="prediksi">
+
+            <div class="location-info">
+                <h2>Tanjung Pinang, Indonesia</h2>
+
+                <p>
+                    Tanjungpinang adalah ibu kota Provinsi Kepulauan Riau
+                    (Kepri) yang terletak di Pulau Bintan. Kota ini dikenal
+                    sebagai salah satu pusat pemerintahan, perdagangan,
+                    dan kebudayaan di Kepulauan Riau. Tanjungpinang
+                    memiliki suasana kota yang cukup tenang dengan banyak
+                    wilayah pesisir dan pemandangan laut. Salah satu tempat
+                    yang terkenal adalah Pulau Penyengat, yang memiliki
+                    nilai sejarah dan budaya Melayu yang kuat.
+                </p>
+            </div>
+
+            <div class="weather-illustration">
+                <div class="weather-icon">🌤️</div>
+            </div>
+
+            <div class="prediction-form">
+
+                <p class="form-title">Masukkan Inputan Anda :</p>
+
+                <div class="input-group">
+                    <label for="kelembapan">Kelembapan</label>
+                    <input type="number" id="kelembapan"
+                        placeholder="Contoh: 72"
+                        min="0" max="100" step="any">
+                </div>
+
+                <div class="input-group">
+                    <label for="angin">Kecepatan Angin</label>
+                    <input type="number" id="angin"
+                        placeholder="Contoh: 12"
+                        min="0" step="any">
+                </div>
+
+                <div class="input-group">
+                    <label for="suhu">Suhu</label>
+                    <input type="number" id="suhu"
+                        placeholder="Contoh: 30"
+                        step="any">
+                </div>
+
+                <div class="form-buttons">
+                    <button id="tombolPrediksi" onclick="prediksiCuaca()">
+                        Uji Hasilnya
+                    </button>
+
+                    <button type="button" id="tombolBatal"
+                        onclick="resetFormCuaca()">
+                        Batal
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Peluang Cuaca -->
+        <section class="probability-section" id="peluang">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Bagaimana peluang cuacanya?</h2>
+                    <p>Lima kemungkinan kondisi cuaca untuk hari ini.</p>
+                </div>
+
+                <span class="today-label">Hari ini</span>
+            </div>
+
+            <div class="weather-cards">
+
+                <!-- Panas -->
+                <article class="weather-card panas">
+                    <h3>Panas</h3>
+                    <div class="card-icon">☀️</div>
+
+                    <p class="percentage" id="prob-panas">0%</p>
+                    <span class="prob-label">kemungkinan</span>
+
+                    <div class="progress-bar">
+                        <div class="progress" id="bar-panas"></div>
+                    </div>
+                </article>
+
+                <!-- Cerah -->
+                <article class="weather-card cerah">
+                    <h3>Cerah</h3>
+                    <div class="card-icon">🌤️</div>
+
+                    <p class="percentage" id="prob-cerah">0%</p>
+                    <span class="prob-label">kemungkinan</span>
+
+                    <div class="progress-bar">
+                        <div class="progress" id="bar-cerah"></div>
+                    </div>
+                </article>
+
+                <!-- Gerimis -->
+                <article class="weather-card gerimis">
+                    <h3>Gerimis</h3>
+                    <div class="card-icon">🌧️</div>
+
+                    <p class="percentage" id="prob-gerimis">0%</p>
+                    <span class="prob-label">kemungkinan</span>
+
+                    <div class="progress-bar">
+                        <div class="progress" id="bar-gerimis"></div>
+                    </div>
+                </article>
+
+                <!-- Mendung -->
+                <article class="weather-card mendung">
+                    <h3>Mendung</h3>
+                    <div class="card-icon">☁️</div>
+
+                    <p class="percentage" id="prob-mendung">0%</p>
+                    <span class="prob-label">kemungkinan</span>
+
+                    <div class="progress-bar">
+                        <div class="progress" id="bar-mendung"></div>
+                    </div>
+                </article>
+
+                <!-- Hujan Lebat -->
+                <article class="weather-card hujan-lebat">
+                    <h3>Hujan lebat</h3>
+                    <div class="card-icon">⛈️</div>
+
+                    <p class="percentage" id="prob-hujan-lebat">0%</p>
+                    <span class="prob-label">kemungkinan</span>
+
+                    <div class="progress-bar">
+                        <div class="progress" id="bar-hujan-lebat"></div>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Informasi Hari Ini -->
+        <section class="daily-info">
+            <div class="daily-title">
+                <span>SARAN HARI INI</span>
+            </div>
+
+            <div class="daily-content">
+                <h3 id="judul-saran">
+                    Nikmati langit hari ini.
+                </h3>
+
+                <p id="isi-saran">
+                    Masukkan data cuaca untuk mendapatkan hasil klasifikasi.
+                </p>
+            </div>
+
+            <span class="daily-extra">Siap menjalani hari</span>
+        </section>
+
+        <!-- Tentang -->
+        <section class="about" id="tentang">
+            <p>
+                Aplikasi ini merupakan proyek penerapan Jaringan Saraf Tiruan
+                (JST) menggunakan algoritma Multi Layer Perceptron (MLP)
+                untuk mengklasifikasikan kondisi cuaca ke dalam lima kelas,
+                yaitu Cerah, Panas, Mendung, Gerimis, dan Hujan Lebat.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Kelompok 4 | Prediksi Cuaca JST-MLP</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
