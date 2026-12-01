@@ -78,4 +78,9 @@ http://127.0.0.1:5000
 
 ## Anggota Kelompok
 Kelompok 4
-Aldi Saputra
+
+1. Aldi Saputra
+2. Gilbert 
+3. Zahra
+4. Qona
+5. Muhammad Yusri
