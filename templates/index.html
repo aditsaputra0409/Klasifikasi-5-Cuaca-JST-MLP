@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -19,6 +20,9 @@
         <nav>
             <a href="#prediksi" class="active">Prakiraan</a>
             <a href="#peluang">Peluang Cuaca</a>
+            <a href="#aktivitas">Aktivitas</a>
+            <a href="#grafik">Grafik</a>
+            <a href="#riwayat">Riwayat</a>
             <a href="#tentang">Tentang</a>
         </nav>
     </header>
@@ -111,10 +115,8 @@
                 <article class="weather-card panas">
                     <h3>Panas</h3>
                     <div class="card-icon">☀️</div>
-
                     <p class="percentage" id="prob-panas">0%</p>
                     <span class="prob-label">kemungkinan</span>
-
                     <div class="progress-bar">
                         <div class="progress" id="bar-panas"></div>
                     </div>
@@ -124,10 +126,8 @@
                 <article class="weather-card cerah">
                     <h3>Cerah</h3>
                     <div class="card-icon">🌤️</div>
-
                     <p class="percentage" id="prob-cerah">0%</p>
                     <span class="prob-label">kemungkinan</span>
-
                     <div class="progress-bar">
                         <div class="progress" id="bar-cerah"></div>
                     </div>
@@ -137,10 +137,8 @@
                 <article class="weather-card gerimis">
                     <h3>Gerimis</h3>
                     <div class="card-icon">🌧️</div>
-
                     <p class="percentage" id="prob-gerimis">0%</p>
                     <span class="prob-label">kemungkinan</span>
-
                     <div class="progress-bar">
                         <div class="progress" id="bar-gerimis"></div>
                     </div>
@@ -150,10 +148,8 @@
                 <article class="weather-card mendung">
                     <h3>Mendung</h3>
                     <div class="card-icon">☁️</div>
-
                     <p class="percentage" id="prob-mendung">0%</p>
                     <span class="prob-label">kemungkinan</span>
-
                     <div class="progress-bar">
                         <div class="progress" id="bar-mendung"></div>
                     </div>
@@ -163,15 +159,77 @@
                 <article class="weather-card hujan-lebat">
                     <h3>Hujan lebat</h3>
                     <div class="card-icon">⛈️</div>
-
                     <p class="percentage" id="prob-hujan-lebat">0%</p>
                     <span class="prob-label">kemungkinan</span>
-
                     <div class="progress-bar">
                         <div class="progress" id="bar-hujan-lebat"></div>
                     </div>
                 </article>
 
+            </div>
+
+        </section>
+
+        <!-- Grafik Probabilitas -->
+        <section class="chart-section" id="grafik">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Grafik Probabilitas</h2>
+                    <p>Perbandingan output model untuk setiap kelas cuaca.</p>
+                </div>
+            </div>
+
+            <div class="probability-chart" id="grafik-probabilitas">
+                <p class="chart-empty">
+                    Grafik akan tampil setelah klasifikasi dilakukan.
+                </p>
+            </div>
+
+            <p class="chart-note">
+                Nilai merupakan output model, bukan probabilitas cuaca
+                aktual yang terkalibrasi.
+            </p>
+
+        </section>
+
+        <!-- Rekomendasi Aktivitas -->
+        <section class="activity-section" id="aktivitas">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Rekomendasi Aktivitas</h2>
+                    <p>Saran sederhana berdasarkan hasil klasifikasi.</p>
+                </div>
+            </div>
+
+            <div class="activity-content" id="rekomendasi-aktivitas">
+                <p>
+                    Rekomendasi akan muncul setelah klasifikasi dilakukan.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Riwayat Klasifikasi -->
+        <section class="history-section" id="riwayat">
+
+            <div class="section-heading history-heading">
+                <div>
+                    <h2>Riwayat Klasifikasi</h2>
+                    <p>Riwayat hasil klasifikasi sebelumnya.</p>
+                </div>
+
+                <button type="button" id="hapusRiwayat"
+                    onclick="hapusRiwayat()">
+                    Hapus Riwayat
+                </button>
+            </div>
+
+            <div id="daftar-riwayat">
+                <p class="history-empty">
+                    Belum ada riwayat klasifikasi.
+                </p>
             </div>
 
         </section>
